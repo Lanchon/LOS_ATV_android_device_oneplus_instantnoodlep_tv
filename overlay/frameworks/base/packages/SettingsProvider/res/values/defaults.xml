@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Default to not wake on double tap. -->
+    <bool name="def_double_tap_to_wake">false</bool>
+
+    <!-- Default to airplane mode. -->
+    <bool name="def_airplane_mode_on">true</bool>
+
+    <!-- Keep Wi-Fi and Bluetooth enabled in airplane mode. -->
+    <string name="def_airplane_mode_radios" translatable="false">cell,uwb,wimax</string>
+</resources>
