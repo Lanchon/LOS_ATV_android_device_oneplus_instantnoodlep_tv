@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Do not wake display when USB power is connected or disconnected. -->
+    <bool name="config_unplugTurnsOnScreen">false</bool>
+
+    <!-- Power menu items. The base device tree declares telephony features,
+         which makes SystemUI add an emergency dialer entry that has no handler
+         on Android TV. Fix by using the default item list minus "emergency".
+         The cleaner alternative is to gate telephony features in the base tree
+         behind a $(PRODUCT_IS_ATV) check. -->
+    <string-array name="config_globalActionsList" translatable="false">
+        <item>lockdown</item>
+        <item>power</item>
+        <item>restart</item>
+        <item>logout</item>
+        <item>screenshot</item>
+        <item>bugreport</item>
+    </string-array>
+</resources>
