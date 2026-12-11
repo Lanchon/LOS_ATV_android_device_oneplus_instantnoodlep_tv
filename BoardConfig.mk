@@ -4,3 +4,6 @@
 #
 
 include device/oneplus/instantnoodlep/BoardConfig.mk
+
+# Properties
+TARGET_VENDOR_PROP += device/oneplus/instantnoodlep_tv/vendor.prop

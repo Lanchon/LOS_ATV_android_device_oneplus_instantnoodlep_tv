@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<display-settings>
+    <!-- 1 = identify displays by physical port instead of unique id. -->
+    <config identifier="1" />
+
+    <!--
+        The port number of the built-in display can be found with:
+          adb shell dumpsys SurfaceFlinger -[REMOVE THIS]-display-id
+        (Double dash is not valid in XML comments, remove "[REMOVE THIS]".)
+
+        The logical display size can be forced with the forcedWidth and
+        forcedHeight attributes. Otherwise WindowManager inherits the native
+        display size, matching the logical geometry to the physical display.
+        If the logical display size is set to be lower than the native size,
+        WindowManager will center the logical viewport in the physical display.
+        Note that if there is an aspect ratio mismatch between the logical and
+        physical displays, the boot animation will be distorted (stretched).
+
+        The ro.surface_flinger.primary_display_orientation property controls
+        the primary display rotation.
+
+        Attribute forcedDensity should be set to a value that allows rendering
+        at least a full FHD frame. The maximum value that respects this is:
+          density = min( width / 1920, height / 1080 ) * 320
+
+        The instantnoodlep built-in display panel corresponds to port 129.
+        The native size of the rotated instantnoodlep panel is 2376 x 1080,
+        resulting in a maximum density of 320. The logical display can be
+        set to forcedWidth="1920" forcedHeight="1080" resulting in a 16:9
+        aspect ratio with black bars on the sides. In this case, the boot
+        animation will be distorted (stretched).
+    -->
+    <display name="port:129"
+             forcedDensity="320"
+             ignoreDisplayCutout="true" />
+</display-settings>
