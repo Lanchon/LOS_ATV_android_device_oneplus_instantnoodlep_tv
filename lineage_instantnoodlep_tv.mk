@@ -6,6 +6,9 @@
 # Not set in time to check, so set before everything else
 PRODUCT_IS_ATV := true
 
+# Use only an external display when available
+WITH_EXTERNAL_DISPLAY_ONLY := true
+
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 TARGET_SUPPORTS_OMX_SERVICE := false
